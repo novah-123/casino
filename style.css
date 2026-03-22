@@ -1,0 +1,666 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    /* PLACEHOLDER FOR YOUR BACKGROUND IMAGE */
+    background-image: url('bg.png'); 
+    background-color: #1a0b2e; /* Fallback color */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #ffffff;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.dashboard-wrapper {
+    display: flex;
+    height: calc(100vh - 40px); /* Leave room for ticker */
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    width: 250px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.logo h1 {
+    font-size: 24px;
+    letter-spacing: 2px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: #b3b3b3;
+    padding: 15px 30px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover, .sidebar a.active {
+    color: #ffffff;
+    background: linear-gradient(90deg, rgba(0, 198, 255, 0.4) 0%, transparent 100%);
+    border-left: 4px solid #00c6ff;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+/* --- Main Content --- */
+.main-content {
+    flex-grow: 1;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+/* --- Header --- */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.welcome-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.avatar {
+    font-size: 50px;
+    background: linear-gradient(45deg, #f093fb, #f5576c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.welcome-text span {
+    font-size: 14px;
+    color: #e0e0e0;
+}
+
+.welcome-text h2 {
+    font-size: 28px;
+    margin: 0;
+}
+
+.wallet-section {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 15px 25px;
+    border-radius: 15px;
+    min-width: 250px;
+}
+
+.wallet-label {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.wallet-amount {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.wallet-amount i {
+    font-size: 30px;
+    color: #b3e5fc;
+}
+
+.balance-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.balance-details .lbl {
+    font-size: 10px;
+}
+
+.balance-details .amount {
+    font-size: 24px;
+    font-weight: 700;
+    color: #00e676; /* Bright green for money */
+}
+
+/* --- Game Grid --- */
+.section-title {
+    font-size: 18px;
+    margin-bottom: 20px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+/* --- Game Cards --- */
+.game-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: transform 0.2s;
+    overflow: hidden; /* CRITICAL: Prevents children from bleeding out */
+    height: 180px;    /* Optional: Sets a uniform height for all cards */
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Update this section in your CSS */
+.game-icon {
+    flex: 0 0 120px;  /* Keeps the box at 120px wide */
+    width: 120px;
+    height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05); /* Soft background for the icon */
+    border-radius: 15px;
+}
+
+.game-icon img {
+    max-width: 100%;  /* Ensures it never goes wider than the 120px box */
+    max-height: 100%; /* Ensures it never goes taller than the 120px box */
+    width: auto;
+    height: auto;
+    object-fit: contain; 
+    filter: drop-shadow(0 0 15px rgba(255, 0, 255, 0.3));
+}
+
+/* Placeholder for actual game images */
+.placeholder-img {
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 50px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.game-details {
+    flex-grow: 1;
+}
+
+.game-details h4 {
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.game-details p {
+    font-size: 14px;
+    color: #d1d1d1;
+    margin-bottom: 15px;
+}
+
+.play-btn {
+    background: linear-gradient(90deg, #00d2ff 0%, #3a7bd5 50%, #ff00cc 100%);
+    border: none;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: opacity 0.3s;
+}
+
+.play-btn:hover {
+    opacity: 0.8;
+}
+
+/* --- Live Ticker --- */
+.live-ticker {
+    height: 40px;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+.ticker-content {
+    display: flex;
+    gap: 50px;
+    white-space: nowrap;
+    animation: scrollTicker 20s linear infinite;
+}
+
+.ticker-content span {
+    font-size: 14px;
+    color: #e0e0e0;
+}
+
+.ticker-content i {
+    color: #b052ff;
+    margin-right: 5px;
+}
+
+@keyframes scrollTicker {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* --- Game Board & Title --- */
+.game-title { 
+    text-align: center; 
+    color: #ff00cc; 
+    font-size: 36px; 
+    margin-bottom: 20px; 
+    text-shadow: 0 0 15px #ff00cc; letter-spacing: 2px;
+}
+
+.slots-game-board { 
+    padding: 20px;
+    max-width: 
+    900px; margin: 
+    0 auto; 
+}
+
+/* --- Slot Reels & Colors --- */
+.slot-machine { 
+    display: flex; 
+    justify-content: center;
+     margin-bottom: 20px; 
+ }
+.reel-container { display: flex; gap: 30px; }
+
+.reel {
+    width: 140px; 
+    height: 160px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    font-size: 80px; font-weight: 700;
+    display: flex; justify-content: center; align-items: center;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+    transition: 0.1s;
+}
+
+/* Specific Number Colors */
+.num-1 { color: #00ffff; text-shadow: 0 0 15px #00ffff; }
+.num-2 { color: #ff00ff; text-shadow: 0 0 15px #ff00ff; }
+.num-3 { color: #00ff00; text-shadow: 0 0 15px #00ff00; }
+.num-4 { color: #ffff00; text-shadow: 0 0 15px #ffff00; }
+.num-5 { color: #ff8800; text-shadow: 0 0 15px #ff8800; }
+.num-6 { color: #0088ff; text-shadow: 0 0 15px #0088ff; }
+.num-8 { color: #b052ff; text-shadow: 0 0 15px #b052ff; }
+.num-9 { color: #00ffaa; text-shadow: 0 0 15px #00ffaa; }
+
+/* Fiery Outstanding 7 */
+@keyframes rumble {
+    0% { transform: translate(0, 0) scale(1.1); }
+    25% { transform: translate(-4px, 4px) scale(1.1); }
+    50% { transform: translate(4px, -4px) scale(1.1); }
+    75% { transform: translate(-4px, -4px) scale(1.1); }
+    100% { transform: translate(4px, 4px) scale(1.1); }
+}
+
+.num-7.jackpot-7 {
+    color: #ff3300;
+    font-size: 100px; /* Make it bigger */
+    border-color: #ffaa00;
+    box-shadow: 0 0 50px rgba(255, 51, 0, 0.8), inset 0 0 30px rgba(255, 170, 0, 0.5);
+    text-shadow: 0 0 20px #ff3300, 0 0 60px #ffaa00;
+    animation: rumble 0.15s infinite; 
+    z-index: 10;
+}
+
+/* --- Session Stats --- */
+.session-stats {
+    display: flex; justify-content: space-around;
+    background: rgba(255, 255, 255, 0.05); border-radius: 10px;
+    padding: 10px; margin-bottom: 20px; font-weight: bold; border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+/* --- Betting Dashboard --- */
+.betting-dashboard {
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(0, 0, 0, 0.3); padding: 20px; border-radius: 20px;
+    position: relative;
+}
+
+/* Tooltip */
+.tooltip-container { position: relative; cursor: pointer; }
+.tooltip-icon { font-size: 24px; color: #b3b3b3; transition: 0.3s; }
+.tooltip-icon:hover { color: #fff; }
+.tooltip-text {
+    visibility: hidden; width: 200px; background-color: #1a0b2e;
+    color: #fff; text-align: center; border-radius: 10px; padding: 10px;
+    position: absolute; z-index: 1; bottom: 125%; left: 50%;
+    transform: translateX(-50%); border: 1px solid #ff00cc; font-size: 12px;
+    opacity: 0; transition: opacity 0.3s;
+}
+.tooltip-container:hover .tooltip-text { visibility: visible; opacity: 1; }
+
+/* Tokens */
+.tokens-wrapper { text-align: center; }
+.tokens-wrapper p { margin-bottom: 10px; font-weight: bold; color: #fff; }
+.tokens-container { display: flex; gap: 15px; }
+
+.token-btn {
+    padding: 15px 30px; border-radius: 30px; font-weight: bold; font-size: 16px;
+    background: transparent; color: #fff; border: 2px solid; cursor: pointer; transition: 0.3s;
+}
+.token-odd { border-color: #00ffff; box-shadow: 0 0 10px rgba(0,255,255,0.3); }
+.token-even { border-color: #ff00ff; box-shadow: 0 0 10px rgba(255,0,255,0.3); }
+.token-lucky { border-color: #ffaa00; box-shadow: 0 0 10px rgba(255,170,0,0.3); }
+.token-btn:hover { background: rgba(255,255,255,0.1); }
+.active-token { background: rgba(255,255,255,0.2); transform: scale(1.1); box-shadow: 0 0 20px currentColor; }
+
+/* --- Individual Hover Tooltips --- */
+.bet-option {
+    position: relative;
+    display: inline-block;
+}
+
+.bet-option::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 130%; /* Places it right above the button */
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a0b2e;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: 1px solid #ff00cc;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    z-index: 50;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+}
+
+.bet-option:hover::after {
+    opacity: 1;
+    visibility: visible;
+    bottom: 140%; /* Creates a slight floating up effect on hover */
+}
+
+/* --- Unique Center Jackpot Button --- */
+.center-jackpot .token-lucky {
+    transform: scale(1.15); /* Makes it naturally 15% bigger than the others */
+    border: 3px solid #ffde00;
+    color: #fff;
+    background: linear-gradient(135deg, #ff8800, #ff3300); /* Fiery gold background */
+    box-shadow: 0 0 20px rgba(255, 222, 0, 0.6);
+    animation: pulse-glow 2s infinite; /* Adds a breathing glow effect */
+}
+
+.center-jackpot .token-lucky:hover {
+    transform: scale(1.25); /* Grows even more when hovered */
+}
+
+@keyframes pulse-glow {
+    0% { box-shadow: 0 0 15px rgba(255, 222, 0, 0.4); }
+    50% { box-shadow: 0 0 35px rgba(255, 222, 0, 1); }
+    100% { box-shadow: 0 0 15px rgba(255, 222, 0, 0.4); }
+}
+
+/* --- Physical Floating Casino Token --- */
+.floating-token {
+    position: fixed; 
+    width: 50px; 
+    height: 50px;
+    border-radius: 50%; /* Makes it a perfect circle */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold; 
+    font-size: 16px;
+    color: white;
+    z-index: 9999; 
+    pointer-events: none; 
+    
+    /* Casino chip dashed border look */
+    border: 3px dashed rgba(255, 255, 255, 0.6);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5), inset 0 0 10px rgba(0,0,0,0.5);
+    
+    animation: floatTokenUp 1s ease-out forwards;
+}
+
+/* Specific Token Colors matching the mockup */
+.token-anim-odd {
+    background: radial-gradient(circle, #00d2ff, #0055ff);
+    box-shadow: 0 0 20px #00d2ff, inset 0 0 10px rgba(0,0,0,0.5);
+}
+
+.token-anim-even {
+    background: radial-gradient(circle, #f093fb, #f5576c);
+    box-shadow: 0 0 20px #f093fb, inset 0 0 10px rgba(0,0,0,0.5);
+}
+
+.token-anim-lucky7 {
+    background: radial-gradient(circle, #ffde00, #ff8800);
+    box-shadow: 0 0 20px #ffde00, inset 0 0 10px rgba(0,0,0,0.5);
+    color: #000; /* Dark text for the gold coin */
+}
+
+/* Animation: Flips slightly as it floats up and fades */
+@keyframes floatTokenUp {
+    0% { transform: translateY(0) scale(0.5) rotate(0deg); opacity: 0; }
+    20% { transform: translateY(-30px) scale(1.2) rotate(15deg); opacity: 1; }
+    100% { transform: translateY(-120px) scale(1) rotate(-15deg); opacity: 0; }
+}
+/* Prediction Panel */
+.prediction-panel {
+    background: rgba(255,255,255,0.05); padding: 15px; border-radius: 15px;
+    text-align: center; border: 1px solid rgba(255,255,255,0.1); width: 180px;
+}
+.chart-icon { font-size: 24px; color: #b052ff; margin: 5px 0; }
+.prediction-panel small { display: block; font-size: 10px; color: #b3b3b3; }
+
+/* Action Buttons */
+.action-buttons { display: flex; flex-direction: column; gap: 10px; }
+.action-btn { padding: 10px 20px; border-radius: 20px; font-weight: bold; cursor: pointer; border: none; color: white; transition: 0.2s;}
+.submit-btn { background: linear-gradient(90deg, #00d2ff, #3a7bd5); }
+.cancel-btn { background: #555; }
+.history-btn { background: transparent; border: 1px solid #b3b3b3; }
+.action-btn:hover { opacity: 0.8; }
+
+/* --- Popups & Overlays --- */
+.bet-confirmed-popup {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    background: #00e676; color: #000; padding: 15px 30px; border-radius: 30px;
+    font-weight: bold; font-size: 20px; z-index: 2000;
+    opacity: 0; visibility: hidden; transition: 0.3s;
+    box-shadow: 0 0 30px rgba(0,230,118,0.5);
+}
+.bet-confirmed-popup.show { opacity: 1; visibility: visible; }
+
+.overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8); backdrop-filter: blur(5px);
+    display: none; justify-content: center; align-items: center; z-index: 1000;
+}
+.overlay.show { display: flex; }
+
+/* Result Modal */
+.popup-card {
+    background: linear-gradient(135deg, #1a0b2e, #2a0b4e); padding: 40px; border-radius: 20px;
+    text-align: center; border: 2px solid #00d2ff; box-shadow: 0 0 50px rgba(0, 210, 255, 0.3); width: 400px;
+}
+.result-subtitle { color: #b3b3b3; margin-top: 10px; font-size: 18px; }
+.result-numbers { font-size: 50px; font-weight: bold; color: #ffde00; letter-spacing: 5px; text-shadow: 0 0 20px #ffde00; margin: 15px 0;}
+.mt-20 { margin-top: 20px; }
+
+/* History Modal */
+.history-card {
+    background: #1a0b2e; width: 600px; border-radius: 15px; padding: 20px;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+.history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;}
+.close-icon { cursor: pointer; font-size: 24px; color: #ff5252; transition: 0.2s;}
+.close-icon:hover { transform: scale(1.2); }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+th { color: #b3b3b3; font-size: 14px; }
+.font-bold { font-weight: bold; }
+.text-green { color: #00e676 !important; }
+.text-red { color: #ff5252 !important; }
+.text-blue { color: #00d2ff !important; }
+
+/* --- 3D Dice Tray & Models --- */
+.dice-tray {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 50px 0;
+    margin-bottom: 20px;
+    box-shadow: inset 0 0 50px rgba(0,0,0,0.8);
+}
+
+.dice-container {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    perspective: 1000px; /* Crucial for 3D depth */
+}
+
+.die {
+    width: 100px;
+    height: 100px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Snappy bouncy stop */
+    transform: rotateX(-15deg) rotateY(15deg); /* Default resting angle */
+}
+
+/* Building the 6 Faces of the cube */
+.face {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: rgba(20, 10, 30, 0.8);
+    backdrop-filter: blur(5px);
+    border: 3px solid;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 50px;
+    font-weight: bold;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+}
+
+/* Pushing the faces out into 3D space (50px is half of 100px width) */
+.front  { transform: rotateY(0deg) translateZ(50px); }
+.back   { transform: rotateY(180deg) translateZ(50px); }
+.right  { transform: rotateY(90deg) translateZ(50px); }
+.left   { transform: rotateY(-90deg) translateZ(50px); }
+.top    { transform: rotateX(90deg) translateZ(50px); }
+.bottom { transform: rotateX(-90deg) translateZ(50px); }
+
+/* Colors for the specific dice */
+.die-cyan .face {
+    border-color: #00ffff;
+    color: #00ffff;
+    text-shadow: 0 0 15px #00ffff;
+    box-shadow: inset 0 0 20px rgba(0, 255, 255, 0.2);
+}
+
+.die-magenta .face {
+    border-color: #ff00ff;
+    color: #ff00ff;
+    text-shadow: 0 0 15px #ff00ff;
+    box-shadow: inset 0 0 20px rgba(255, 0, 255, 0.2);
+}
+
+/* The wild spinning animation while rolling */
+@keyframes tumble {
+    0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+    100% { transform: rotateX(720deg) rotateY(1080deg) rotateZ(360deg); }
+}
+
+/* (Make sure the tooltips, unique center jackpot button, and floating token CSS from our previous chat are also in your style.css!) */
+/* --- BONGGANG JACKPOT ANIMATIONS --- */
+
+@keyframes bongga-shake {
+    0%, 100% { transform: scale(1.1) rotate(0deg); }
+    10%, 30%, 50%, 70%, 90% { transform: scale(1.15) rotate(-3deg); }
+    20%, 40%, 60%, 80% { transform: scale(1.15) rotate(3deg); }
+}
+
+@keyframes bongga-glow {
+    0% { box-shadow: 0 0 50px #ffde00, inset 0 0 20px #ffde00; border-color: #ffde00; }
+    33% { box-shadow: 0 0 80px #ff00ff, inset 0 0 30px #ff00ff; border-color: #ff00ff; }
+    66% { box-shadow: 0 0 80px #00ffff, inset 0 0 30px #00ffff; border-color: #00ffff; }
+    100% { box-shadow: 0 0 50px #ffde00, inset 0 0 20px #ffde00; border-color: #ffde00; }
+}
+
+@keyframes rainbow-text {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+/* The popup card when Jackpot is hit */
+.bongga-win {
+    animation: bongga-shake 0.5s ease-in-out, bongga-glow 1.5s infinite alternate !important;
+    border-width: 5px !important;
+}
+
+/* The JACKPOT title text */
+.bongga-text {
+    font-size: 50px !important;
+    font-weight: 900 !important;
+    background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #00ffff, #ff00ff, #ff0000);
+    background-size: 200% auto;
+    color: transparent !important;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: rainbow-text 2s linear infinite, bongga-shake 0.5s infinite !important;
+    text-shadow: none !important; /* Remove normal shadow to let background clip shine */
+    filter: drop-shadow(0px 0px 10px rgba(255,255,255,0.8));
+}
